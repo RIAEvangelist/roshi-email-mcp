@@ -249,19 +249,21 @@ class MicrosoftGraphMailClient:
         subject: str,
         body_text: str,
         cc_addrs: list[str] | None = None,
+        bcc_addrs: list[str] | None = None,
         body_html: str = "",
         attachment_paths: list[str] | None = None,
         dry_run: bool = True,
         confirm: bool = False,
     ) -> dict[str, Any]:
         pol = self._policy()
+        all_recipients = list(to_addrs) + list(cc_addrs or []) + list(bcc_addrs or [])
         pol.assert_mutation_allowed(
             "send_graph_email",
             provider="microsoft_graph",
             dry_run=dry_run,
             confirm=confirm,
             account_id=account_id,
-            recipients=" ".join(to_addrs + list(cc_addrs or [])),
+            recipients=" ".join(all_recipients),
             text=f"{subject}\n{body_text}",
         )
         if not to_addrs:
@@ -271,6 +273,7 @@ class MicrosoftGraphMailClient:
             mode="send",
             to_addrs=to_addrs,
             cc_addrs=cc_addrs,
+            bcc_addrs=bcc_addrs,
             subject=subject,
             body_text=body_text,
             body_html=body_html,
@@ -299,6 +302,8 @@ class MicrosoftGraphMailClient:
         }
         if cc_addrs:
             payload["message"]["ccRecipients"] = [{"emailAddress": {"address": addr}} for addr in cc_addrs]
+        if bcc_addrs:
+            payload["message"]["bccRecipients"] = [{"emailAddress": {"address": addr}} for addr in bcc_addrs]
         if attachment_paths:
             atts = []
             for ap in attachment_paths:

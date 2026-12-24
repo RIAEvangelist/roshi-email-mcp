@@ -484,6 +484,8 @@ def test_microsoft_graph_client_mocked(isolated_env: Path) -> None:
     sent = cli_g.send_email(
         account_id="m365:work",
         to_addrs=["sam@contoso.example"],
+        cc_addrs=["cc@contoso.example"],
+        bcc_addrs=["bcc@contoso.example"],
         subject="Re: Sprint Sync",
         body_text="Looks good",
         dry_run=False,
@@ -491,6 +493,64 @@ def test_microsoft_graph_client_mocked(isolated_env: Path) -> None:
     )
     assert sent["status"] == "sent"
     assert len(sent_payloads) == 1
+    assert sent_payloads[0]["message"]["ccRecipients"] == [{"emailAddress": {"address": "cc@contoso.example"}}]
+    assert sent_payloads[0]["message"]["bccRecipients"] == [{"emailAddress": {"address": "bcc@contoso.example"}}]
+
+    # Server MCP tool forwards bcc_addrs to Microsoft Graph and enforces ignore policy on BCC recipients
+    server._VAULT = vault
+    server._GRAPH = cli_g
+    preview_res = json.loads(
+        server.send_email(
+            account_id="m365:work",
+            to_addrs=["sam@contoso.example"],
+            bcc_addrs=["hidden-qa@contoso.example"],
+            subject="BCC Preview",
+            body_text="Checking BCC draft wiring",
+            dry_run=True,
+        )
+    )
+    assert preview_res["status"] == "dry_run_preview"
+    assert preview_res["draft"]["bcc"] == ["hidden-qa@contoso.example"]
+
+    live_res = json.loads(
+        server.send_email(
+            account_id="m365:work",
+            to_addrs=["sam@contoso.example"],
+            bcc_addrs=["hidden-qa@contoso.example"],
+            subject="BCC Live",
+            body_text="Checking BCC live wiring",
+            dry_run=False,
+            confirm=True,
+        )
+    )
+    assert live_res["status"] == "sent"
+    assert len(sent_payloads) == 2
+    assert sent_payloads[1]["message"]["bccRecipients"] == [{"emailAddress": {"address": "hidden-qa@contoso.example"}}]
+
+    # Privacy ignore policy must block ignored BCC recipients/domains before staging or sending
+    pol = policy.EmailPolicy(ignored_senders=["blocked-bcc@example.net"], ignored_domains=["blocked-bcc-domain.test"])
+    policy.save_policy(pol, cfg, from_cli=True)
+    with pytest.raises(policy.PolicyViolationError):
+        cli_g.send_email(
+            account_id="m365:work",
+            to_addrs=["sam@contoso.example"],
+            bcc_addrs=["blocked-bcc@example.net"],
+            subject="Should Block",
+            body_text="Blocked by sender rule",
+            dry_run=True,
+        )
+    with pytest.raises(policy.PolicyViolationError):
+        server.send_email(
+            account_id="m365:work",
+            to_addrs=["sam@contoso.example"],
+            bcc_addrs=["anyone@blocked-bcc-domain.test"],
+            subject="Should Block Domain",
+            body_text="Blocked by domain rule",
+            dry_run=False,
+            confirm=True,
+        )
+    assert len(sent_payloads) == 2
+    policy.save_policy(policy.EmailPolicy(), cfg, from_cli=True)
 
     msg_id = vault.search("Sprint 29")[0]["item_id"]
     upd = cli_g.manage_message_state(

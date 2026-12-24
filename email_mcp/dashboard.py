@@ -1061,6 +1061,7 @@ def create_dashboard_handler(
                         account_id=aid,
                         to_addrs=list(body.get("to_addrs") or []),
                         cc_addrs=list(body.get("cc_addrs") or []),
+                        bcc_addrs=list(body.get("bcc_addrs") or []),
                         subject=str(body.get("subject") or ""),
                         body_text=str(body.get("body_text") or ""),
                         body_html=str(body.get("body_html") or ""),

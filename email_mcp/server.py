@@ -241,6 +241,7 @@ def send_email(
                 account_id=account_id,
                 to_addrs=to_addrs,
                 cc_addrs=cc_addrs,
+                bcc_addrs=bcc_addrs,
                 subject=subject,
                 body_text=body_text,
                 body_html=body_html,
