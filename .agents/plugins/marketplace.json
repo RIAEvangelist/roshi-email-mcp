@@ -1,0 +1,11 @@
+{
+  "name": "roshi-email-mcp",
+  "plugins": [
+    {
+      "name": "roshi-email-mcp",
+      "version": "0.1.0",
+      "description": "100% local universal non-Gmail email MCP (IMAP/SMTP, Proton Bridge, Microsoft 365 Graph, .eml/.mbox/.pst-extracted archive).",
+      "source": "."
+    }
+  ]
+}

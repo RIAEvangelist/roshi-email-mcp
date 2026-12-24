@@ -1,0 +1,30 @@
+{
+  "name": "roshi-email-mcp",
+  "displayName": "Roshi's Email MCP",
+  "version": "0.1.0",
+  "description": "100% local universal non-Gmail email MCP (IMAP/SMTP, Proton Mail Bridge, Microsoft 365 Graph API, offline .eml/.mbox/.pst-extracted archive importer) with SHA-256 FTS5 vault and dry-run-safe Studio dashboard.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-email-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-email-mcp",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8826,
+    "hostname": "roshi.mail.local",
+    "health_path": "/api/v1/health",
+    "args": [
+      "-m",
+      "email_mcp.cli",
+      "hosting",
+      "start"
+    ]
+  },
+  "suggestedPrompts": [
+    "Connect my Proton Mail Bridge or IMAP/SMTP mailbox and verify folders",
+    "Import my .mbox or .eml archive into the local SHA-256 FTS5 vault and search for invoices",
+    "Stage a dry-run preview of a reply to the latest unread thread before sending",
+    "Open Roshi's Email Studio dashboard at https://roshi.mail.local/ and check mailbox diagnostics"
+  ]
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MCP Tools &amp; CLI — Roshi's Email MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Email MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="providers.html">Providers &amp; Modes</a>
+    <a class="active" href="tools.html">MCP Tools &amp; CLI</a>
+    <a href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>MCP Tools &amp; Standalone CLI Reference</h1>
+  <table>
+    <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>email_doctor</code></td><td>Vault stats, privacy policy, hosting mode &amp; Roshi ecosystem diagnostics</td></tr>
+      <tr><td><code>configure_imap_smtp_account</code> / <code>configure_microsoft_graph_account</code></td><td>Encrypt &amp; store IMAP/SMTP, Proton Bridge, or Microsoft 365 Graph credentials</td></tr>
+      <tr><td><code>verify_email_account</code> / <code>list_folders</code> / <code>sync_mailbox</code></td><td>Verify connectivity, discover folders, and sync messages + attachments to FTS5</td></tr>
+      <tr><td><code>list_threads</code> / <code>get_thread_messages</code> / <code>get_message</code> / <code>list_attachments</code></td><td>Read threaded conversations and locally stored attachment metadata</td></tr>
+      <tr><td><code>search_email_vault</code></td><td>Full-text SQLite FTS5 search with ignore-list &amp; redaction enforcement</td></tr>
+      <tr><td><code>send_email</code> / <code>reply_to_email</code> / <code>manage_message_state</code></td><td>Dry-run-gated sending, threading replies, flagging &amp; folder moves (<code>dry_run=True</code> default)</td></tr>
+      <tr><td><code>import_email_archive_tool</code> / <code>export_email_archive</code></td><td>Ingest <code>.eml</code>/<code>.mbox</code>/<code>.zip</code> archives or export SHA-256 verified bundles</td></tr>
+      <tr><td><code>manage_drafts</code> / <code>manage_watch_rules</code> / <code>manage_privacy_policy</code></td><td>Staged drafts, keyword/sender/domain alerts &amp; local safety policy</td></tr>
+      <tr><td><code>manage_hosting</code> / <code>open_dashboard</code></td><td>Local-Only / opt-in Intranet QR hosting and native desktop Studio on <code>https://roshi.mail.local/</code></td></tr>
+    </tbody>
+  </table>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>

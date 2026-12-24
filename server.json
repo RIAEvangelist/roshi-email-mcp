@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-email-mcp",
+  "description": "Local universal non-Gmail email MCP (IMAP/SMTP, Proton Bridge, M365 Graph, .eml/.mbox) with FTS5 vault.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-email-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "roshi-email-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

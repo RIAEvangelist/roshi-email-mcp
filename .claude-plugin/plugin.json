@@ -1,0 +1,13 @@
+{
+  "name": "roshi-email-mcp",
+  "version": "0.1.0",
+  "description": "100% local universal non-Gmail email MCP (IMAP/SMTP, Proton Bridge, Microsoft 365 Graph, .eml/.mbox/.pst-extracted archive).",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-email-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-email-mcp",
+  "license": "MIT",
+  "mcpServers": "./mcp.json"
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy &amp; Safety — Roshi's Email MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Email MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="providers.html">Providers &amp; Modes</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a class="active" href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>Privacy, Encryption &amp; Safety Invariants</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Dry-Run Preview First</h3>
+      <p>Every outbound send, reply, flag change, or folder move stages a preview first and requires explicit <code>dry_run=False, confirm=True</code>.</p>
+    </div>
+    <div class="card">
+      <h3>CLI-Lockable Policy</h3>
+      <p>Run <code>roshi-email-cli policy lock</code> or <code>read-only-on</code> so no AI agent can weaken ignore lists, redaction rules, or provider scopes.</p>
+    </div>
+    <div class="card">
+      <h3>DPAPI &amp; Zero-PII Storage</h3>
+      <p>Secrets live strictly outside source repos under <code>TWiN/Roshi-MCP/email/state/tokens/</code> encrypted via Windows DPAPI or owner-only PBKDF2-HMAC-SHA256.</p>
+    </div>
+    <div class="card">
+      <h3>Smart App Control Safe</h3>
+      <p>Executes strictly via authentic signed Python runtimes with zero runtime PE <code>.exe</code> patching, while preserving non-destructive SHA-256 chain-of-custody.</p>
+    </div>
+  </div>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>

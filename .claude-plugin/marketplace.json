@@ -1,0 +1,15 @@
+{
+  "name": "roshi-email-mcp",
+  "owner": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "plugins": [
+    {
+      "name": "roshi-email-mcp",
+      "source": ".",
+      "description": "100% local universal non-Gmail email MCP for IMAP/SMTP, Proton Bridge, Microsoft 365 Graph & offline archives.",
+      "version": "0.1.0"
+    }
+  ]
+}

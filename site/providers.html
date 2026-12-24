@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Providers &amp; Modes — Roshi's Email MCP</title>
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Email MCP</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a class="active" href="providers.html">Providers &amp; Modes</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1>Supported Non-Gmail Providers &amp; Archive Modes</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>1. IMAP / SMTP &amp; Proton Mail Bridge</h3>
+      <p>Supports SSL (993/465), STARTTLS (143/587), XOAUTH2, and Proton Mail Bridge localhost (<code>127.0.0.1:1143 / 1025</code>) with automatic self-signed localhost TLS support. Non-destructive sync marks remote deletions without destroying local copies.</p>
+    </div>
+    <div class="card">
+      <h3>2. Microsoft 365 / Outlook Graph API</h3>
+      <p>Connects to <code>https://graph.microsoft.com/v1.0</code> using DPAPI-encrypted OAuth tokens to sync folders, threads, and attachments, update read/flag state, and send replies safely via dry-run preview.</p>
+    </div>
+    <div class="card">
+      <h3>3. Offline .eml / .mbox / .pst-Extracted Importer</h3>
+      <p>Import individual <code>.eml</code> files, streaming <code>.mbox</code> mailboxes, <code>.zip</code> bundles, or directories extracted from Outlook <code>.pst</code> via <code>readpst</code> / <code>pffexport</code> straight into SQLite FTS5.</p>
+    </div>
+  </div>
+</main>
+<footer><a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+</body>
+</html>
