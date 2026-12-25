@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,55 +8,68 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<nav class="nav">
-  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Email MCP</a>
-  <div class="nav-links">
-    <a class="active" href="index.html">Overview</a>
-    <a href="providers.html">Providers &amp; Modes</a>
-    <a href="tools.html">MCP Tools &amp; CLI</a>
-    <a href="security.html">Privacy &amp; Safety</a>
-    <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Roshi's Email MCP logo" /><span>Roshi's Email MCP</span></a>
+    <div class="nav-actions">
+      <label for="site-lang-select" class="sr-only" data-i18n="lang_label">Language</label>
+      <select id="site-lang-select" class="lang-select" aria-label="Select language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
+    </div>
+    <nav id="nav-links" class="nav-links" aria-label="Primary">
+      <a class="active" aria-current="page" href="index.html" data-i18n="nav_overview">Overview</a>
+      <a href="providers.html" data-i18n="nav_providers">Providers &amp; Modes</a>
+      <a href="tools.html" data-i18n="nav_tools">MCP Tools &amp; CLI</a>
+      <a href="security.html" data-i18n="nav_security">Privacy &amp; Safety</a>
+      <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+    </nav>
   </div>
-</nav>
-<main class="wrap">
+</header>
+<main id="main-content" class="wrap" tabindex="-1">
+  <div id="site-live-status" class="sr-only" role="status" aria-live="polite"></div>
   <img class="hero-img" src="assets/roshi-email-mcp-header.png" alt="Roshi's Email MCP Banner" />
+  <h1>Roshi's Email MCP</h1>
   <div class="notice">
     <strong>100% Local-First Architecture:</strong> Roshi's Email MCP runs entirely on your own computer, device, or private server — never as a cloud SaaS. Built with first-class support for <strong>Hermes, OpenClaw, Antigravity, Claude Code, Codex, VS Code / Copilot</strong>, and standalone CLI scripts.
   </div>
   <div class="grid">
     <div class="card">
-      <h3>IMAP / SMTP &amp; Proton Bridge</h3>
+      <h2>IMAP / SMTP &amp; Proton Bridge</h2>
       <p>Connect iCloud, Fastmail, Zoho, Outlook IMAP, custom domains, and localhost <strong>Proton Mail Bridge</strong> (<code>127.0.0.1:1143 / 1025</code>) with SSL or STARTTLS.</p>
       <a href="providers.html">Explore providers →</a>
     </div>
     <div class="card">
-      <h3>Microsoft 365 Graph API</h3>
+      <h2>Microsoft 365 Graph API</h2>
       <p>Sync folders, messages, and file attachments from Microsoft 365 / Outlook via Graph API v1.0 with DPAPI-encrypted OAuth credentials.</p>
       <a href="providers.html">See M365 setup →</a>
     </div>
     <div class="card">
-      <h3>Offline Archive &amp; FTS5 Vault</h3>
+      <h2>Offline Archive &amp; FTS5 Vault</h2>
       <p>Ingest <code>.eml</code>, <code>.mbox</code>, <code>.zip</code>, and <code>.pst</code>-extracted archives into a non-destructive SHA-256 SQLite FTS5 vault with watch rules.</p>
       <a href="tools.html">View tools &amp; CLI →</a>
     </div>
     <div class="card">
-      <h3>Dry-Run-Safe Studio</h3>
+      <h2>Dry-Run-Safe Studio</h2>
       <p>Native chromeless desktop app on <code>https://roshi.mail.local/</code> with resizable rails, Theater &amp; Fullscreen modes, and CLI-lockable privacy.</p>
       <a href="security.html">Review guardrails →</a>
     </div>
   </div>
   <h2>Quick Install</h2>
-  <pre>git clone https://github.com/RIAEvangelist/roshi-email-mcp.git
+  <pre><code>git clone https://github.com/RIAEvangelist/roshi-email-mcp.git
 cd roshi-email-mcp
 pip install -e .
-roshi-email-cli doctor</pre>
+roshi-email-cli doctor</code></pre>
 </main>
-<footer>
+<footer role="contentinfo">
   <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub</a> ·
   <a href="https://pypi.org/project/roshi-email-mcp/">PyPI</a> ·
   <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-email-mcp">Glama</a> ·
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.RIAEvangelist/roshi-email-mcp">Official MCP Registry</a> ·
   MIT License · Runs 100% locally on hardware you control.
 </footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>

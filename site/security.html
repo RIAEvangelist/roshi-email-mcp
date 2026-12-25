@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,37 +8,49 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<nav class="nav">
-  <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's Email MCP</a>
-  <div class="nav-links">
-    <a href="index.html">Overview</a>
-    <a href="providers.html">Providers &amp; Modes</a>
-    <a href="tools.html">MCP Tools &amp; CLI</a>
-    <a class="active" href="security.html">Privacy &amp; Safety</a>
-    <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Roshi's Email MCP logo" /><span>Roshi's Email MCP</span></a>
+    <div class="nav-actions">
+      <label for="site-lang-select" class="sr-only" data-i18n="lang_label">Language</label>
+      <select id="site-lang-select" class="lang-select" aria-label="Select language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
+    </div>
+    <nav id="nav-links" class="nav-links" aria-label="Primary">
+      <a href="index.html" data-i18n="nav_overview">Overview</a>
+      <a href="providers.html" data-i18n="nav_providers">Providers &amp; Modes</a>
+      <a href="tools.html" data-i18n="nav_tools">MCP Tools &amp; CLI</a>
+      <a class="active" aria-current="page" href="security.html" data-i18n="nav_security">Privacy &amp; Safety</a>
+      <a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repo ↗</a>
+    </nav>
   </div>
-</nav>
-<main class="wrap">
-  <h1>Privacy, Encryption &amp; Safety Invariants</h1>
+</header>
+<main id="main-content" class="wrap" tabindex="-1">
+  <div id="site-live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <h1 data-i18n="security_title">Privacy, Encryption &amp; Safety Invariants</h1>
   <div class="grid">
     <div class="card">
-      <h3>Dry-Run Preview First</h3>
+      <h2>Dry-Run Preview First</h2>
       <p>Every outbound send, reply, flag change, or folder move stages a preview first and requires explicit <code>dry_run=False, confirm=True</code>.</p>
     </div>
     <div class="card">
-      <h3>CLI-Lockable Policy</h3>
+      <h2>CLI-Lockable Policy</h2>
       <p>Run <code>roshi-email-cli policy lock</code> or <code>read-only-on</code> so no AI agent can weaken ignore lists, redaction rules, or provider scopes.</p>
     </div>
     <div class="card">
-      <h3>DPAPI &amp; Zero-PII Storage</h3>
+      <h2>DPAPI &amp; Zero-PII Storage</h2>
       <p>Secrets live strictly outside source repos under <code>TWiN/Roshi-MCP/email/state/tokens/</code> encrypted via Windows DPAPI or owner-only PBKDF2-HMAC-SHA256.</p>
     </div>
     <div class="card">
-      <h3>Smart App Control Safe</h3>
+      <h2>Smart App Control Safe</h2>
       <p>Executes strictly via authentic signed Python runtimes with zero runtime PE <code>.exe</code> patching, while preserving non-destructive SHA-256 chain-of-custody.</p>
     </div>
   </div>
 </main>
-<footer><a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+<footer role="contentinfo"><a href="https://github.com/RIAEvangelist/roshi-email-mcp">GitHub Repository</a> · Runs 100% locally.</footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>

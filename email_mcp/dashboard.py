@@ -52,7 +52,7 @@ ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 def _render_dashboard_html() -> str:
     providers_json = json.dumps(PROVIDER_META)
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,32 +65,49 @@ def _render_dashboard_html() -> str:
   --bg: #08101c;
   --panel: #0e192c;
   --panel-2: #122138;
-  --border: rgba(212, 168, 83, 0.22);
-  --border-soft: rgba(148, 163, 184, 0.16);
+  --border: rgba(212, 168, 83, 0.25);
+  --border-soft: rgba(148, 163, 184, 0.2);
   --gold: #d4a853;
   --gold-bright: #f5d27b;
-  --cyan: #38bdf8;
+  --cyan: #67d3ff;
   --green: #34d399;
   --rose: #fb7185;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
+  --text: #eef4fb;
+  --muted: #b6c5d8;
   --left-w: 265px;
   --right-w: 360px;
 }}
 * {{ box-sizing: border-box; }}
+html {{ color-scheme: dark; }}
 html, body {{
   margin: 0; padding: 0; height: 100%; overflow: hidden;
   background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-  font-size: 13.5px;
+  font-size: 14px;
 }}
+.sr-only {{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}}
+.skip-link {{
+  position: absolute; inset-inline-start: 12px; top: -120px; z-index: 9999;
+  padding: 9px 14px; border-radius: 9px; background: var(--gold-bright); color: #08101c;
+  font-weight: 800; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}}
+.skip-link:focus, .skip-link:focus-visible {{ top: 10px; }}
 a {{ color: var(--cyan); text-decoration: none; }}
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {{
+  outline: 3px solid var(--gold-bright); outline-offset: 2px;
+}}
 button, input, textarea, select {{
   font: inherit; color: var(--text); background: var(--panel-2);
   border: 1px solid var(--border-soft); border-radius: 8px;
 }}
 button {{
-  cursor: pointer; padding: 6px 11px; transition: border-color .15s, background .15s, transform .08s;
+  cursor: pointer; padding: 6px 11px; min-height: 36px; transition: border-color .15s, background .15s, transform .08s;
+}}
+.lang-select {{
+  width: auto; min-height: 36px; padding: 5px 8px; font-size: 12.5px;
 }}
 button:hover {{ border-color: var(--gold); background: #182b47; }}
 button.primary {{
@@ -104,15 +121,16 @@ input, textarea, select {{ padding: 7px 10px; width: 100%; }}
 textarea {{ resize: vertical; min-height: 82px; }}
 
 .topbar {{
-  height: 54px; display: flex; align-items: center; justify-content: space-between;
-  padding: 0 14px; gap: 10px;
+  min-height: 54px; display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 14px; gap: 10px; flex-wrap: wrap;
   background: linear-gradient(180deg, #0d182b, #091220);
   border-bottom: 1px solid var(--border);
 }}
-.brand {{ display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }}
-.brand img {{ width: 32px; height: 32px; object-fit: contain; }}
+.brand {{ display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; min-width: 0; }}
+.brand h1 {{ margin: 0; font-size: 15px; line-height: 1.25; }}
+.brand img {{ width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }}
 .brand .sub {{ font-size: 11px; color: var(--muted); font-weight: 500; }}
-.top-controls {{ display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }}
+.top-controls {{ display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }}
 .pill {{
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
   border-radius: 999px; font-size: 11.5px; font-weight: 600;
@@ -120,23 +138,23 @@ textarea {{ resize: vertical; min-height: 82px; }}
 }}
 .pill.local {{ border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }}
 .pill.lan {{ border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }}
-.search-wrap {{ flex: 1; max-width: 380px; display: flex; gap: 6px; }}
-.search-wrap input {{ height: 34px; }}
+.search-wrap {{ flex: 1 1 220px; max-width: 380px; min-width: 0; display: flex; gap: 6px; }}
+.search-wrap input {{ height: 36px; min-width: 0; }}
 
 .studio {{
-  display: flex; height: calc(100vh - 54px); width: 100vw; overflow: hidden;
+  display: flex; height: calc(100vh - 54px); width: 100%; max-width: 100vw; overflow: hidden;
 }}
 body.theater .left-rail, body.theater .right-rail,
 body.theater .splitter {{ display: none !important; }}
 .left-rail {{
   width: var(--left-w); min-width: 190px; max-width: 420px;
-  background: var(--panel); border-right: 1px solid var(--border-soft);
+  background: var(--panel); border-inline-end: 1px solid var(--border-soft);
   display: flex; flex-direction: column; overflow-y: auto; padding: 12px; gap: 10px;
 }}
 .left-rail.collapsed, .right-rail.collapsed {{ display: none !important; }}
 .right-rail {{
   width: var(--right-w); min-width: 240px; max-width: 560px;
-  background: var(--panel); border-left: 1px solid var(--border-soft);
+  background: var(--panel); border-inline-start: 1px solid var(--border-soft);
   display: flex; flex-direction: column; overflow-y: auto; padding: 12px; gap: 12px;
 }}
 .splitter {{
@@ -145,16 +163,18 @@ body.theater .splitter {{ display: none !important; }}
 }}
 .splitter:hover, .splitter.active {{ background: rgba(212, 168, 83, 0.45); }}
 .main-pane {{ flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }}
+.main-pane:focus {{ outline: none; }}
 .tabs {{
   display: flex; gap: 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--border-soft);
-  background: #0a1424; overflow-x: auto; flex-shrink: 0;
+  background: #0a1424; overflow-x: auto; flex-shrink: 0; max-width: 100%;
 }}
 .tab {{
   padding: 8px 13px; border-radius: 8px 8px 0 0; border: 1px solid transparent;
   border-bottom: none; background: transparent; color: var(--muted); font-weight: 600; white-space: nowrap;
 }}
 .tab.active {{ color: var(--gold-bright); background: var(--bg); border-color: var(--border); }}
-.content {{ flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }}
+.content {{ flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }}
+.content:focus {{ outline: none; }}
 
 .card {{ background: var(--panel); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px; }}
 .card h3 {{ margin: 0 0 8px; font-size: 14px; color: var(--gold-bright); display: flex; align-items: center; justify-content: space-between; }}
@@ -231,39 +251,65 @@ body.theater .splitter {{ display: none !important; }}
 .form-row {{ margin-bottom: 10px; }}
 .form-row label {{ display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }}
 .toast {{
-  position: fixed; bottom: 16px; right: 16px; background: #10243d;
+  position: fixed; bottom: 16px; inset-inline-end: 16px; background: #10243d;
   border: 1px solid var(--gold); color: var(--text); padding: 10px 14px;
   border-radius: 10px; z-index: 9900; display: none; max-width: 420px;
+}}
+@media (max-width: 960px) {{
+  html, body {{ height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }}
+  .topbar {{ height: auto; padding: 10px 12px; }}
+  .brand .sub {{ display: none; }}
+  .search-wrap {{ flex: 1 1 100%; max-width: 100%; }}
+  .studio {{ flex-direction: column; height: auto; overflow: visible; }}
+  .left-rail, .right-rail {{
+    width: 100%; max-width: 100%; min-width: 0; border: none;
+    border-bottom: 1px solid var(--border-soft); overflow: visible;
+  }}
+  .splitter {{ display: none; }}
+  .main-pane {{ overflow: visible; }}
+  .content {{ overflow: visible; padding: 14px 12px; }}
+}}
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+  }}
 }}
 </style>
 </head>
 <body>
-<button class="fullscreen-exit primary" onclick="toggleFullscreen()">Exit Fullscreen (Esc)</button>
+<a class="skip-link" href="#main-pane" id="skipToMain" data-i18n="skip_main">Skip to live Email workspace</a>
+<div id="studioLiveStatus" class="sr-only" role="status" aria-live="polite"></div>
+<button type="button" class="fullscreen-exit primary" onclick="toggleFullscreen()">Exit Fullscreen (Esc)</button>
 
-<header class="topbar">
+<header class="topbar" role="banner">
   <div class="brand">
     <img src="/assets/logo.png" alt="Roshi Email" />
     <div>
-      <div>Roshi's Email Studio</div>
-      <div class="sub">IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox Archive</div>
+      <h1 data-i18n="studio_title">Roshi's Email Studio</h1>
+      <div class="sub" data-i18n="studio_sub">IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox Archive</div>
     </div>
   </div>
-  <div class="search-wrap">
+  <div class="search-wrap" role="search" aria-label="Vault FTS5 search">
+    <label for="globalSearch" class="sr-only">Search email vault</label>
     <input id="globalSearch" placeholder="FTS5 search across mailboxes & archives..." onkeydown="if(event.key==='Enter') runSearch()" />
-    <button class="cyan-btn" onclick="runSearch()">Search</button>
+    <button type="button" class="cyan-btn" onclick="runSearch()">Search</button>
   </div>
   <div class="top-controls">
+    <label for="studioLangSelect" class="sr-only">Language</label>
+    <select id="studioLangSelect" class="lang-select" aria-label="Select studio language">
+      <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+    </select>
     <span id="hostingBadge" class="pill local">LOCAL ONLY</span>
-    <button id="installAppBtn" class="cyan-btn" style="display:none" onclick="openInstallModal()">Install App</button>
-    <button title="Toggle Left Rail" onclick="toggleRail('left')">◧</button>
-    <button title="Toggle Right Inspector" onclick="toggleRail('right')">◨</button>
-    <button title="Theater Mode (T)" onclick="toggleTheater()">Theater</button>
-    <button title="Fullscreen (F)" onclick="toggleFullscreen()">⛶</button>
+    <button type="button" id="installAppBtn" class="cyan-btn" style="display:none" onclick="openInstallModal()">Install App</button>
+    <button type="button" id="toggleLeftBtn" aria-expanded="true" aria-controls="leftRail" aria-label="Toggle left mailboxes panel" title="Toggle Left Rail" onclick="toggleRail('left')">◧</button>
+    <button type="button" id="toggleRightBtn" aria-expanded="true" aria-controls="rightRail" aria-label="Toggle right composer panel" title="Toggle Right Inspector" onclick="toggleRail('right')">◨</button>
+    <button type="button" id="toggleTheaterBtn" aria-pressed="false" title="Theater Mode (T)" onclick="toggleTheater()">Theater</button>
+    <button type="button" id="toggleFullscreenBtn" aria-pressed="false" aria-label="Toggle Fullscreen (F)" title="Fullscreen (F)" onclick="toggleFullscreen()">⛶</button>
   </div>
 </header>
 
 <div class="studio">
-  <aside id="leftRail" class="left-rail">
+  <aside id="leftRail" class="left-rail" aria-label="Mailboxes, folders and quick actions">
     <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px">Mailboxes</div>
     <div id="accountRail"></div>
     <div class="card" style="padding:10px">
@@ -272,48 +318,48 @@ body.theater .splitter {{ display: none !important; }}
     </div>
     <div class="card" style="padding:10px">
       <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">Quick Actions</div>
-      <button class="primary" style="width:100%;margin-bottom:6px" onclick="syncActiveMailbox()">Sync Active Mailbox</button>
-      <button style="width:100%" onclick="exportBundle()">Export SHA-256 Archive</button>
+      <button type="button" class="primary" style="width:100%;margin-bottom:6px" onclick="syncActiveMailbox()">Sync Active Mailbox</button>
+      <button type="button" style="width:100%" onclick="exportBundle()">Export SHA-256 Archive</button>
     </div>
   </aside>
 
-  <div id="leftSplitter" class="splitter" title="Drag to resize · Double-click to reset"></div>
+  <div id="leftSplitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize left mailbox panel" tabindex="0" title="Drag to resize · Double-click to reset"></div>
 
-  <main class="main-pane">
-    <nav class="tabs">
-      <button class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
-      <button class="tab" data-tab="inbox" onclick="switchTab('inbox')">Inbox &amp; Threads</button>
-      <button class="tab" data-tab="folders" onclick="switchTab('folders')">Folders</button>
-      <button class="tab" data-tab="drafts" onclick="switchTab('drafts')">Drafts</button>
-      <button class="tab" data-tab="connect" onclick="switchTab('connect')">Connect &amp; Import</button>
-      <button class="tab" data-tab="privacy" onclick="switchTab('privacy')">Watch &amp; Privacy</button>
-      <button class="tab" data-tab="hosting" onclick="switchTab('hosting')">Hosting &amp; LAN QR</button>
+  <main id="main-pane" class="main-pane" tabindex="-1">
+    <nav class="tabs" id="studioTabList" role="tablist" aria-label="Email workspace sections">
+      <button id="tab-btn-overview" type="button" role="tab" aria-selected="true" aria-controls="tabContent" tabindex="0" class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+      <button id="tab-btn-inbox" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="inbox" onclick="switchTab('inbox')">Inbox &amp; Threads</button>
+      <button id="tab-btn-folders" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="folders" onclick="switchTab('folders')">Folders</button>
+      <button id="tab-btn-drafts" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="drafts" onclick="switchTab('drafts')">Drafts</button>
+      <button id="tab-btn-connect" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="connect" onclick="switchTab('connect')">Connect &amp; Import</button>
+      <button id="tab-btn-privacy" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="privacy" onclick="switchTab('privacy')">Watch &amp; Privacy</button>
+      <button id="tab-btn-hosting" type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab" data-tab="hosting" onclick="switchTab('hosting')">Hosting &amp; LAN QR</button>
     </nav>
-    <section id="tabContent" class="content"></section>
+    <section id="tabContent" class="content" role="tabpanel" aria-labelledby="tab-btn-overview" tabindex="0"></section>
   </main>
 
-  <div id="rightSplitter" class="splitter" title="Drag to resize · Double-click to reset"></div>
+  <div id="rightSplitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize right inspector panel" tabindex="0" title="Drag to resize · Double-click to reset"></div>
 
-  <aside id="rightRail" class="right-rail">
+  <aside id="rightRail" class="right-rail" aria-label="Dry-run email composer and diagnostics">
     <div class="card">
       <h3>Dry-Run Safe Composer</h3>
       <div class="form-row">
-        <label>Sending Account ID</label>
+        <label for="compAccount">Sending Account ID</label>
         <input id="compAccount" placeholder="e.g. proton_bridge:me_at_pm.me" />
       </div>
       <div class="form-row">
-        <label>To (comma-separated)</label>
+        <label for="compTo">To (comma-separated)</label>
         <input id="compTo" placeholder="recipient@example.com" />
       </div>
       <div class="form-row">
-        <label>Subject</label>
+        <label for="compSubject">Subject</label>
         <input id="compSubject" placeholder="Subject line..." />
       </div>
       <div class="form-row">
-        <label>Body</label>
+        <label for="compBody">Body</label>
         <textarea id="compBody" placeholder="Compose email draft..."></textarea>
       </div>
-      <button class="primary" style="width:100%" onclick="stageDraftPreview()">Stage Dry-Run Draft</button>
+      <button type="button" class="primary" style="width:100%" onclick="stageDraftPreview()">Stage Dry-Run Draft</button>
       <div style="font-size:11px;color:var(--muted);margin-top:6px">
         All outbound sends &amp; mailbox state mutations default strictly to <strong>dry-run preview</strong>.
       </div>
@@ -331,31 +377,31 @@ body.theater .splitter {{ display: none !important; }}
   </aside>
 </div>
 
-<div id="mokugyoLoader" class="mokugyo-overlay">
+<div id="mokugyoLoader" class="mokugyo-overlay" role="status" aria-live="polite" aria-busy="true">
   <div class="mokugyo-card">
-    <div class="mokugyo-stage">
+    <div class="mokugyo-stage" aria-hidden="true">
       <div class="mokugyo-ripple"></div>
-      <img class="mokugyo-body" src="/assets/mokugyo.png" alt="Mokugyo" />
-      <img class="mokugyo-mallet" src="/assets/mokugyo-mallet.png" alt="Mallet" />
+      <img class="mokugyo-body" src="/assets/mokugyo.png" alt="" />
+      <img class="mokugyo-mallet" src="/assets/mokugyo-mallet.png" alt="" />
     </div>
     <div id="mokugyoText" style="color:var(--gold-bright);font-weight:600">Working…</div>
   </div>
 </div>
 
-<div id="installModal" class="modal-bg">
+<div id="installModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
   <div class="modal">
-    <h3 style="margin-top:0;color:var(--gold-bright)">Install Roshi's Email Studio as a Local Desktop App</h3>
+    <h3 id="installModalTitle" style="margin-top:0;color:var(--gold-bright)">Install Roshi's Email Studio as a Local Desktop App</h3>
     <p style="color:var(--muted);line-height:1.5">
       Run Roshi's Email Studio in its own dedicated chromeless window directly on <strong>https://{CANONICAL_HOSTNAME}/</strong>.
     </p>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
-      <button onclick="dismissInstallModal()">Not now</button>
-      <button class="primary" onclick="triggerPwaInstall()">Install Local App</button>
+      <button type="button" onclick="dismissInstallModal()">Not now</button>
+      <button type="button" class="primary" onclick="triggerPwaInstall()">Install Local App</button>
     </div>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const PROVIDERS = {providers_json};
@@ -434,19 +480,31 @@ function initLayoutControls() {{
 function toggleRail(side) {{
   const el = document.getElementById(side === 'left' ? 'leftRail' : 'rightRail');
   el.classList.toggle('collapsed');
-  localStorage.setItem('roshi_email_' + side + '_col', el.classList.contains('collapsed') ? '1' : '0');
+  const collapsed = el.classList.contains('collapsed');
+  localStorage.setItem('roshi_email_' + side + '_col', collapsed ? '1' : '0');
+  const btn = document.getElementById(side === 'left' ? 'toggleLeftBtn' : 'toggleRightBtn');
+  if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 }}
-function toggleTheater() {{ document.body.classList.toggle('theater'); }}
+function toggleTheater() {{
+  const on = document.body.classList.toggle('theater');
+  const btn = document.getElementById('toggleTheaterBtn');
+  if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}}
 function toggleFullscreen() {{
+  const btn = document.getElementById('toggleFullscreenBtn');
   if (!document.fullscreenElement) {{
     document.body.classList.add('theater');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
     document.documentElement.requestFullscreen().catch(() => {{}});
   }} else {{
     document.exitFullscreen().catch(() => {{}});
   }}
 }}
 document.addEventListener('fullscreenchange', () => {{
-  if (!document.fullscreenElement) document.body.classList.remove('theater');
+  const active = !!document.fullscreenElement;
+  if (!active) document.body.classList.remove('theater');
+  const btn = document.getElementById('toggleFullscreenBtn');
+  if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
 }});
 
 function isCanonicalOrigin() {{
@@ -463,6 +521,11 @@ async function dismissInstallModal() {{
   document.getElementById('installModal').classList.remove('show');
   await api('/api/v1/app/dismiss-install', {{ method: 'POST', body: '{{}}' }}).catch(() => {{}});
 }}
+document.addEventListener('keydown', (e) => {{
+  if (e.key === 'Escape' && document.getElementById('installModal').classList.contains('show')) {{
+    dismissInstallModal();
+  }}
+}});
 async function triggerPwaInstall() {{
   if (state.deferredInstallPrompt) {{ state.deferredInstallPrompt.prompt(); await state.deferredInstallPrompt.userChoice; }}
   await api('/api/v1/app/install', {{ method: 'POST', body: '{{}}' }}).catch(() => {{}});
@@ -500,9 +563,39 @@ function renderLeftRail() {{
 
 function switchTab(t) {{
   state.activeTab = t;
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  const tabs = document.querySelectorAll('#studioTabList [role="tab"]');
+  tabs.forEach(b => {{
+    const active = b.dataset.tab === t;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('tabindex', active ? '0' : '-1');
+    if (active) {{
+      const panel = document.getElementById('tabContent');
+      if (panel && b.id) panel.setAttribute('aria-labelledby', b.id);
+    }}
+  }});
   renderTab();
 }}
+(function bindTablistKeyboard() {{
+  const list = document.getElementById('studioTabList');
+  if (!list) return;
+  list.addEventListener('keydown', (ev) => {{
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    const isRtl = document.documentElement.dir === 'rtl';
+    let next = -1;
+    if (ev.key === 'ArrowRight') next = (idx + (isRtl ? tabs.length - 1 : 1)) % tabs.length;
+    else if (ev.key === 'ArrowLeft') next = (idx + (isRtl ? 1 : tabs.length - 1)) % tabs.length;
+    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'End') next = tabs.length - 1;
+    if (next !== -1) {{
+      ev.preventDefault();
+      tabs[next].focus();
+      switchTab(tabs[next].dataset.tab);
+    }}
+  }});
+}})();
 
 async function refreshStatus() {{
   state.status = await api('/api/v1/status');
@@ -602,7 +695,7 @@ async function renderTab() {{
     box.innerHTML = `
       <div class="card">
         <h3>1. Connect IMAP / SMTP or Proton Mail Bridge</h3>
-        <div class="form-row"><label>Provider Preset</label>
+        <div class="form-row"><label for="imapProv">Provider Preset</label>
           <select id="imapProv" onchange="applyPreset()">
             <option value="proton_bridge">Proton Mail Bridge (127.0.0.1:1143 / 1025)</option>
             <option value="outlook">Outlook / Office 365 IMAP</option>
@@ -612,28 +705,28 @@ async function renderTab() {{
             <option value="custom_imap">Custom Domain IMAP / SMTP</option>
           </select>
         </div>
-        <div class="form-row"><label>Account ID</label><input id="imapAcc" placeholder="e.g. proton_bridge:me" /></div>
-        <div class="form-row"><label>Email Address</label><input id="imapEmail" placeholder="you@example.com" /></div>
-        <div class="form-row"><label>App / Bridge Password (DPAPI-Encrypted Locally)</label><input id="imapPass" type="password" placeholder="Bridge or app password" /></div>
+        <div class="form-row"><label for="imapAcc">Account ID</label><input id="imapAcc" placeholder="e.g. proton_bridge:me" /></div>
+        <div class="form-row"><label for="imapEmail">Email Address</label><input id="imapEmail" placeholder="you@example.com" /></div>
+        <div class="form-row"><label for="imapPass">App / Bridge Password (DPAPI-Encrypted Locally)</label><input id="imapPass" type="password" placeholder="Bridge or app password" /></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div class="form-row"><label>IMAP Host</label><input id="imapHost" value="127.0.0.1" /></div>
-          <div class="form-row"><label>IMAP Port</label><input id="imapPort" value="1143" /></div>
-          <div class="form-row"><label>SMTP Host</label><input id="smtpHost" value="127.0.0.1" /></div>
-          <div class="form-row"><label>SMTP Port</label><input id="smtpPort" value="1025" /></div>
+          <div class="form-row"><label for="imapHost">IMAP Host</label><input id="imapHost" value="127.0.0.1" /></div>
+          <div class="form-row"><label for="imapPort">IMAP Port</label><input id="imapPort" value="1143" /></div>
+          <div class="form-row"><label for="smtpHost">SMTP Host</label><input id="smtpHost" value="127.0.0.1" /></div>
+          <div class="form-row"><label for="smtpPort">SMTP Port</label><input id="smtpPort" value="1025" /></div>
         </div>
-        <button class="primary" onclick="saveImapAccount()">Encrypt &amp; Save IMAP/SMTP Account</button>
+        <button type="button" class="primary" onclick="saveImapAccount()">Encrypt &amp; Save IMAP/SMTP Account</button>
       </div>
       <div class="card">
         <h3>2. Connect Microsoft 365 / Outlook Graph API</h3>
-        <div class="form-row"><label>Account ID</label><input id="msAcc" placeholder="e.g. m365:work" /></div>
-        <div class="form-row"><label>Email Address</label><input id="msEmail" placeholder="you@company.onmicrosoft.com" /></div>
-        <div class="form-row"><label>Microsoft Graph Access Token</label><input id="msToken" type="password" placeholder="Paste OAuth access token" /></div>
-        <button class="primary" onclick="saveGraphAccount()">Encrypt &amp; Save Graph Account</button>
+        <div class="form-row"><label for="msAcc">Account ID</label><input id="msAcc" placeholder="e.g. m365:work" /></div>
+        <div class="form-row"><label for="msEmail">Email Address</label><input id="msEmail" placeholder="you@company.onmicrosoft.com" /></div>
+        <div class="form-row"><label for="msToken">Microsoft Graph Access Token</label><input id="msToken" type="password" placeholder="Paste OAuth access token" /></div>
+        <button type="button" class="primary" onclick="saveGraphAccount()">Encrypt &amp; Save Graph Account</button>
       </div>
       <div class="card">
         <h3>3. Offline Archive Importer (.eml / .mbox / .zip / .pst-extracted)</h3>
-        <div class="form-row"><label>Local File or Folder Path</label><input id="impPath" placeholder="e.g. ~/MailExports/archive.mbox or ~/pst_extracted" /></div>
-        <button class="primary" onclick="runImport()">Import Into Local FTS5 Vault</button>
+        <div class="form-row"><label for="impPath">Local File or Folder Path</label><input id="impPath" placeholder="e.g. ~/MailExports/archive.mbox or ~/pst_extracted" /></div>
+        <button type="button" class="primary" onclick="runImport()">Import Into Local FTS5 Vault</button>
       </div>`;
   }} else if (state.activeTab === 'privacy') {{
     const pol = await api('/api/v1/policy');
@@ -642,13 +735,14 @@ async function renderTab() {{
       <div class="card">
         <h3>Privacy Policy &amp; Safety Guardrails <span class="badge ${{pol.locked?'gold':'green'}}">${{pol.locked?'CLI-LOCKED':'Editable'}}</span></h3>
         <div style="color:var(--muted);margin-bottom:8px">Read-Only Mode: <strong>${{pol.read_only_mode?'ENABLED':'OFF (Dry-Run Gated)'}}</strong> · Confirmation Required: <strong>${{pol.require_dry_run_confirmation?'YES':'NO'}}</strong></div>
-        <button onclick="toggleReadOnly(${{!pol.read_only_mode}})">${{pol.read_only_mode?'Disable Read-Only Mode':'Enable Strict Read-Only Mode'}}</button>
+        <button type="button" onclick="toggleReadOnly(${{!pol.read_only_mode}})">${{pol.read_only_mode?'Disable Read-Only Mode':'Enable Strict Read-Only Mode'}}</button>
       </div>
       <div class="card">
         <h3>Watch Rules</h3>
-        <div style="display:flex;gap:6px;margin-bottom:10px">
-          <input id="wrName" placeholder="Rule name" /><input id="wrKw" placeholder="Keyword to watch" />
-          <button class="primary" onclick="addWatchRule()">Add</button>
+        <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+          <label for="wrName" class="sr-only">Rule name</label><input id="wrName" placeholder="Rule name" style="flex:1 1 140px" />
+          <label for="wrKw" class="sr-only">Keyword to watch</label><input id="wrKw" placeholder="Keyword to watch" style="flex:1 1 140px" />
+          <button type="button" class="primary" onclick="addWatchRule()">Add</button>
         </div>
         ${{(wr.rules||[]).map(r => `<div class="item-row"><strong>${{esc(r.name)}}</strong> · keyword: <code>${{esc(r.keyword)}}</code> · hits: ${{r.hits_count}}</div>`).join('') || '<p style="color:var(--muted)">No watch rules yet.</p>'}}
       </div>`;
@@ -787,6 +881,63 @@ async function rotateLanToken() {{
   await api('/api/v1/hosting', {{ method: 'POST', body: JSON.stringify({{ action: 'rotate_token' }}) }});
   toast('Rotated Bearer token.');
   await refreshStatus(); renderTab();
+}}
+
+const STUDIO_LOCALES = ['en','es','fr','de','ja','ko','zh','ar','pt','hi'];
+const STUDIO_I18N = {{
+  en: {{ skip_main: 'Skip to live Email workspace', studio_title: "Roshi's Email Studio", studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox Archive' }},
+  es: {{ skip_main: 'Saltar al espacio de trabajo de correo', studio_title: 'Estudio de Correo de Roshi', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · Archivo .eml/.mbox' }},
+  fr: {{ skip_main: 'Aller à l’espace de travail messagerie', studio_title: 'Studio E-mail de Roshi', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · Archive .eml/.mbox' }},
+  de: {{ skip_main: 'Zum E-Mail-Arbeitsbereich springen', studio_title: 'Roshis E-Mail-Studio', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox-Archiv' }},
+  ja: {{ skip_main: 'メールワークスペースへ移動', studio_title: 'Roshi メールスタジオ', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox アーカイブ' }},
+  ko: {{ skip_main: '이메일 작업 공간으로 건너뛰기', studio_title: 'Roshi 이메일 스튜디오', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox 아카이브' }},
+  zh: {{ skip_main: '跳到邮件工作区', studio_title: 'Roshi 邮件工作室', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox 归档' }},
+  ar: {{ skip_main: 'تخطي إلى مساحة عمل البريد', studio_title: 'استوديو البريد من Roshi', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · أرشيف .eml/.mbox' }},
+  pt: {{ skip_main: 'Ir para o espaço de trabalho de e-mail', studio_title: 'Estúdio de E-mail da Roshi', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · Arquivo .eml/.mbox' }},
+  hi: {{ skip_main: 'ईमेल कार्यक्षेत्र पर जाएं', studio_title: 'Roshi ईमेल स्टूडियो', studio_sub: 'IMAP/SMTP · Proton Bridge · Microsoft 365 Graph · .eml/.mbox संग्रह' }}
+}};
+function normStudioLoc(t) {{
+  if (!t) return '';
+  const raw = String(t).trim().replace(/_/g, '-');
+  try {{
+    if (typeof Intl !== 'undefined' && typeof Intl.Locale === 'function') {{
+      const b = (new Intl.Locale(raw)).language.toLowerCase();
+      if (STUDIO_LOCALES.includes(b)) return b;
+    }}
+  }} catch (_) {{}}
+  const sub = raw.split('-')[0].toLowerCase();
+  return STUDIO_LOCALES.includes(sub) ? sub : '';
+}}
+function initStudioLoc() {{
+  try {{ const q = normStudioLoc(new URLSearchParams(window.location.search || '').get('lang')); if (q) return q; }} catch (_) {{}}
+  try {{ const sv = normStudioLoc(localStorage.getItem('roshi_locale')); if (sv) return sv; }} catch (_) {{}}
+  const arr = [...(Array.isArray(navigator.languages) ? navigator.languages : []), navigator.language].filter(Boolean);
+  for (const tag of arr) {{ const hit = normStudioLoc(tag); if (hit) return hit; }}
+  return 'en';
+}}
+function applyStudioLoc(code, announce) {{
+  const l = normStudioLoc(code) || 'en';
+  const d = STUDIO_I18N[l] || STUDIO_I18N.en;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {{
+    const k = el.getAttribute('data-i18n');
+    if (k && d[k]) el.textContent = d[k];
+  }});
+  const sel = document.getElementById('studioLangSelect');
+  if (sel) sel.value = l;
+  if (announce) {{
+    const st = document.getElementById('studioLiveStatus');
+    if (st) st.textContent = 'Language switched to ' + l;
+  }}
+}}
+applyStudioLoc(initStudioLoc(), false);
+const langSel = document.getElementById('studioLangSelect');
+if (langSel) {{
+  langSel.addEventListener('change', () => {{
+    applyStudioLoc(langSel.value, true);
+    try {{ localStorage.setItem('roshi_locale', langSel.value); }} catch (_) {{}}
+  }});
 }}
 
 if ('serviceWorker' in navigator && isCanonicalOrigin()) {{
