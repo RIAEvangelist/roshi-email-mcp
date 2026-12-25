@@ -1,7 +1,7 @@
 <!-- mcp-name: io.github.RIAEvangelist/roshi-email-mcp -->
 
 <p align="center">
-  <a href="https://riaevangelist.github.io/roshi-email-mcp/">
+  <a href="site/index.html">
     <img src="assets/roshi-email-mcp-header.png" alt="Roshi's Email MCP — Universal Non-Gmail IMAP/SMTP, Proton Bridge, Microsoft 365 Graph & Archive Vault" width="100%" />
   </a>
 </p>
@@ -14,10 +14,12 @@
 </p>
 
 <p align="center">
-  <a href="https://riaevangelist.github.io/roshi-email-mcp/"><strong>Documentation Site</strong></a> ·
-  <a href="https://riaevangelist.github.io/roshi-email-mcp/providers.html">Providers &amp; Modes</a> ·
-  <a href="https://riaevangelist.github.io/roshi-email-mcp/tools.html">MCP Tools &amp; CLI</a> ·
-  <a href="https://riaevangelist.github.io/roshi-email-mcp/security.html">Privacy &amp; Safety</a> ·
+  <a href="site/index.html"><strong>Docs Source</strong></a> ·
+  <a href="site/providers.html">Providers &amp; Modes</a> ·
+  <a href="site/tools.html">MCP Tools &amp; CLI</a> ·
+  <a href="site/security.html">Privacy &amp; Safety</a> ·
+  <a href="https://roshi.thewizardnexus.com/"><strong>Roshi Storefront</strong></a> ·
+  <a href="https://thewizardnexus.com/"><strong>The Wizard Nexus</strong></a> ·
   <a href="https://github.com/RIAEvangelist/roshi-email-mcp"><strong>GitHub Repository</strong></a>
 </p>
 
@@ -104,6 +106,26 @@ roshi-email-cli policy lock
 
 ---
 
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+Both the documentation site ([`site/i18n.js`](site/i18n.js)) and the local Email Studio & Intranet sign-in experience ([`email_mcp/dashboard.py`](email_mcp/dashboard.py), [`email_mcp/hosting.py`](email_mcp/hosting.py), [`email_mcp/lan_share.py`](email_mcp/lan_share.py)) support standards-based accessibility and browser locale detection:
+
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/live status regions, responsive mobile navigation, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `fr`, `de`, `ja`, `ko`, `zh`, `ar` (RTL `dir="rtl"`), `pt`, and `hi`.
+
+---
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's Email MCP** (`v0.1.0`) is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first AI & litigation communication archive ecosystem:
+
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) · **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) · **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) · **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Local Documentation Site Source:** [site/index.html](site/index.html) (`https://roshi.email.local/` Studio)
+
+---
+
 ## License
 
-MIT © [RIAEvangelist (Roshi)](https://github.com/RIAEvangelist)
+MIT © [RIAEvangelist (Roshi)](https://github.com/RIAEvangelist) — see [LICENSE](LICENSE). Commercial storefront & ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).
